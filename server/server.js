@@ -50,7 +50,7 @@ app.use("/api/messages", messageRouter)
 // Connect to MongoDB
 await connectDB();
 
-if (process.env.NODE_ENV !== "production") {
+if (process.env.NODE_ENV !== "production" || process.env.RENDER || process.env.PORT) {
     const PORT = parseInt(process.env.PORT, 10) || 5000;
 
     server.on('error', (err) => {
